@@ -37,22 +37,40 @@ class AccountAdapter(DefaultAccountAdapter):
         return False
 
     def authenticate(self, request, **credentials):
+        from django.contrib.auth import authenticate as django_authenticate
+        
+        email = credentials.get("email")
+        password = credentials.get("password")
+        
+        if not email or not password:
+            return None
+        
         try:
-            serializer = AuthTokenSerializer(
-                data={
-                    "username": credentials.get("email"),
-                    "password": credentials.get("password"),
-                }
-            )
-            serializer.is_valid(raise_exception=True)
-            user = serializer.validated_data["user"]
-            if not user.is_local:
-                raise NotImplementedError(
-                    "This user is not allowed to use local login."
-                )
-
-            return user
-        except Exception:
+            # Try authentication with email as username
+            # This will try all AUTHENTICATION_BACKENDS including LDAP
+            user = django_authenticate(request=request, username=email, password=password)
+            
+            if user is None:
+                # If email contains @, try just the username part for LDAP
+                if "@" in email:
+                    username = email.split("@")[0]
+                    user = django_authenticate(request=request, username=username, password=password)
+            
+            if user is not None:
+                # Allow LDAP users to log in
+                # LDAP users might not be "local" but should still be allowed
+                if hasattr(user, 'ldap_user') or user.is_local:
+                    logger.info("User authenticated successfully", user=user.email)
+                    return user
+                else:
+                    logger.warning("User not allowed for local login", user=user.email)
+                    raise NotImplementedError(
+                        "This user is not allowed to use local login."
+                    )
+            
+            return None
+        except Exception as e:
+            logger.debug("Authentication failed", error=str(e))
             return None
 
 

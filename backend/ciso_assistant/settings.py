@@ -505,3 +505,73 @@ AUDITLOG_MAX_RECORDS = int(os.environ.get("AUDITLOG_MAX_RECORDS", 50000))
 WEBHOOK_ALLOW_PRIVATE_IPS = (
     os.environ.get("WEBHOOK_ALLOW_PRIVATE_IPS", "False") == "True"
 )
+
+# LDAP Authentication Configuration
+LDAP_ENABLED = os.environ.get("LDAP_ENABLED", "False") == "True"
+LDAP_SERVER = os.environ.get("LDAP_SERVER", "")
+LDAP_BIND_DN = os.environ.get("LDAP_BIND_DN", "")
+LDAP_BIND_PASSWORD = os.environ.get("LDAP_BIND_PASSWORD", "")
+LDAP_USER_SEARCH_BASE = os.environ.get("LDAP_USER_SEARCH_BASE", "")
+LDAP_USER_SEARCH_FILTER = os.environ.get("LDAP_USER_SEARCH_FILTER", "(sAMAccountName=%(user)s)")
+LDAP_EMAIL_DOMAIN = os.environ.get("LDAP_EMAIL_DOMAIN", "")
+
+# Authentication backends - LDAP is added when enabled
+AUTHENTICATION_BACKENDS = [
+    "django.contrib.auth.backends.ModelBackend",
+]
+
+if LDAP_ENABLED:
+    logger.info("LDAP authentication enabled")
+    logger.info("LDAP_SERVER: %s", LDAP_SERVER)
+    logger.info("LDAP_USER_SEARCH_BASE: %s", LDAP_USER_SEARCH_BASE)
+
+    # Add custom LDAP backend at the beginning of the list
+    AUTHENTICATION_BACKENDS.insert(0, "iam.ldap_backend.LDAPBackend")
+
+    # Import LDAP-specific modules (only when LDAP is enabled)
+    try:
+        import ldap
+        from django_auth_ldap.config import LDAPSearch
+
+        # LDAP Server URI
+        AUTH_LDAP_SERVER_URI = LDAP_SERVER
+
+        # Bind credentials for searching the directory
+        AUTH_LDAP_BIND_DN = LDAP_BIND_DN
+        AUTH_LDAP_BIND_PASSWORD = LDAP_BIND_PASSWORD
+
+        # User search configuration
+        AUTH_LDAP_USER_SEARCH = LDAPSearch(
+            LDAP_USER_SEARCH_BASE,
+            ldap.SCOPE_SUBTREE,
+            LDAP_USER_SEARCH_FILTER,
+        )
+
+        # Map LDAP attributes to Django user fields
+        AUTH_LDAP_USER_ATTR_MAP = {
+            "first_name": "givenName",
+            "last_name": "sn",
+            "email": "mail",
+        }
+
+        # Always update user info from LDAP on login
+        AUTH_LDAP_ALWAYS_UPDATE_USER = True
+
+        # Cache settings for LDAP groups (optional optimization)
+        AUTH_LDAP_CACHE_TIMEOUT = 3600
+
+        # Connection options for Active Directory
+        AUTH_LDAP_CONNECTION_OPTIONS = {
+            ldap.OPT_REFERRALS: 0,
+            ldap.OPT_NETWORK_TIMEOUT: 10,
+        }
+
+        logger.info("LDAP configuration loaded successfully")
+
+    except ImportError as e:
+        logger.error("Failed to import LDAP modules. Ensure django-auth-ldap is installed: %s", e)
+        # Remove LDAP backend if modules are not available
+        if "iam.ldap_backend.LDAPBackend" in AUTHENTICATION_BACKENDS:
+            AUTHENTICATION_BACKENDS.remove("iam.ldap_backend.LDAPBackend")
+else:
+    logger.info("LDAP authentication disabled")

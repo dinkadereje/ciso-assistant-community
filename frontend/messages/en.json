@@ -585,7 +585,7 @@
 	"attachmentWarningText": "WARNING: Uploading a new file will overwrite the existing one",
 	"isActiveHelpText": "Use this to disable and re-enable user access. Note that password will be reset if the user is disabled.",
 	"helloThere": "Hello there 👋",
-	"thisIsCisoAssistant": "This is CISO Assistant.",
+	"thisIsCisoAssistant": "This is Awash Bank CISO Assistant.",
 	"yourStreamlined": "Your streamlined",
 	"oneStopShop": "one-stop shop",
 	"forComplianceRiskManagement": "for compliance and risk management.",
@@ -676,7 +676,7 @@
 	"passwordSuccessfullyChanged": "Your password has been successfully changed",
 	"passwordSuccessfullyReset": "Your password has been successfully reset",
 	"passwordSuccessfullySet": "Your password has been successfully set",
-	"passwordSuccessfullySetWelcome": "Your password has been successfully set. Welcome to CISO Assistant!",
+	"passwordSuccessfullySetWelcome": "Your password has been successfully set. Welcome to Awash Bank CISO Assistant!",
 	"waitBeforeRequestingResetLink": "Please wait {timing}sec before requesting a new reset link",
 	"resetLinkSent": "The request has been received, you should receive a reset link at the following address: {email}",
 	"riskAcceptanceStateDoesntAllowEdit": "The state of risk acceptance doesn't allow it to be edited",
@@ -1019,7 +1019,7 @@
 	"errorLicenseSeatsExceeded": "The number of editor seats allowed by your license is exceeded, you will not be able to grant editing rights to this user. Please contact your administrator.",
 	"availableSeats": "Available seats",
 	"showImagesUnauthenticated": "Show logo and favicon to unauthenticated users",
-	"showImagesUnauthenticatedHelpText": "If disabled, the regular CISO Assistant logo and favicon will be displayed on the login screen",
+	"showImagesUnauthenticatedHelpText": "If disabled, the regular Awash Bank CISO Assistant logo and favicon will be displayed on the login screen",
 	"librariesCanOnlyBeLoadedByAdmin": "Libraries can only be loaded by an administrator",
 	"catalog": "Catalog",
 	"operations": "Operations",
@@ -1672,7 +1672,7 @@
 	"updateAvailable": "Update available",
 	"showGuidedTour": "Show guided tour",
 	"loadDemoData": "Load demo data",
-	"firstTimeLoginModalTitle": "Welcome to CISO Assistant!",
+	"firstTimeLoginModalTitle": "Welcome to Awash Bank CISO Assistant!",
 	"firstTimeLoginModalDescription": "This is your first time logging in. Would you like to take a guided tour to get started?",
 	"ebiosRadarParameters": "Ebios RM radar parameters",
 	"maxRadius": "Max Radius",
@@ -1995,8 +1995,14 @@
 	"associatedFindingsAssessments": "Associated follow-ups",
 	"hourCount": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["count", "countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"count",
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "{count} Hour",
 				"countPlural=other": "{count} Hours"
@@ -2005,8 +2011,13 @@
 	],
 	"minuteCount": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "{count} Minute",
 				"countPlural=other": "{count} Minutes"
@@ -2015,8 +2026,13 @@
 	],
 	"dayCount": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "{count} Day",
 				"countPlural=other": "{count} Days"
@@ -3246,8 +3262,14 @@
 	"errorFetching": "Unable to load cascade information. Please try again.",
 	"cascadeAffectedNotice": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["count", "countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"count",
+				"countPlural"
+			],
 			"match": {
 				"count=0": "No other objects will be impacted.",
 				"countPlural=one": "{count} related object will not be deleted but will lose one or more relationships.",

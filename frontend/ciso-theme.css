@@ -34,17 +34,46 @@
 	--default-ring-width: 1px;
 	--body-background-color: var(--color-surface-50);
 	--body-background-color-dark: var(--color-surface-950);
-	--color-primary-50: oklch(92.4% 0.03 290.03deg);
-	--color-primary-100: oklch(83.9% 0.07 287.66deg);
-	--color-primary-200: oklch(75.21% 0.11 286.42deg);
-	--color-primary-300: oklch(66.79% 0.15 284.15deg);
-	--color-primary-400: oklch(58.49% 0.19 281.34deg);
-	--color-primary-500: oklch(51.06% 0.23 276.97deg);
-	--color-primary-600: oklch(47.35% 0.21 277.11deg);
-	--color-primary-700: oklch(43.48% 0.19 277.38deg);
-	--color-primary-800: oklch(39.46% 0.17 277.8deg);
-	--color-primary-900: oklch(35.4% 0.15 278.26deg);
-	--color-primary-950: oklch(31.33% 0.13 278.72deg);
+	/* Primary – Purple / Indigo scale */
+
+	--color-primary-50: hsl(241, 100%, 96%);
+	/* Light pastel purple */
+	--color-primary-100: hsl(241, 95%, 90%);
+	/* Soft lavender */
+	--color-primary-200: hsl(241, 90%, 82%);
+	/* Faded violet */
+	--color-primary-300: hsl(241, 85%, 72%);
+	/* Muted purple */
+	--color-primary-400: hsl(241, 80%, 62%);
+	/* Deep mauve */
+	--color-primary-500: hsl(241, 75%, 52%);
+	/* Strong purple (PRIMARY BASE) */
+	--color-primary-600: #010066ff;
+	/* Darker purple */
+	--color-primary-700: #010066ff;
+	/* Very dark purple */
+	--color-primary-800: hsl(241, 90%, 24%);
+	/* Rich purple */
+	--color-primary-900: hsl(241, 95%, 18%);
+	/* Very deep purple */
+	--color-primary-950: hsl(241, 100%, 12%);
+	/* Near-black purple */
+
+	/* Slightly pinkish deep purple */
+
+
+	/* CSS HEX */
+	--dark-orange: #F69139ff;
+	--navy: #010066ff;
+
+	/* CSS HSL */
+	--dark-orange: hsla(28, 91%, 59%, 1);
+	--navy: hsla(241, 100%, 20%, 1);
+
+
+
+
+
 	--color-primary-contrast-dark: var(--color-primary-950);
 	--color-primary-contrast-light: var(--color-primary-50);
 	--color-primary-contrast-50: var(--color-primary-contrast-dark);
@@ -58,17 +87,21 @@
 	--color-primary-contrast-800: var(--color-primary-contrast-light);
 	--color-primary-contrast-900: var(--color-primary-contrast-light);
 	--color-primary-contrast-950: var(--color-primary-contrast-light);
-	--color-secondary-50: oklch(92.98% 0.03 265.34deg);
-	--color-secondary-100: oklch(84.85% 0.07 266.19deg);
-	--color-secondary-200: oklch(76.7% 0.11 265.42deg);
-	--color-secondary-300: oklch(69% 0.14 264.4deg);
-	--color-secondary-400: oklch(61.42% 0.18 263.48deg);
-	--color-secondary-500: oklch(54.62% 0.22 262.95deg);
-	--color-secondary-600: oklch(50.51% 0.2 263.01deg);
-	--color-secondary-700: oklch(46.37% 0.18 262.98deg);
-	--color-secondary-800: oklch(42.29% 0.16 262.79deg);
-	--color-secondary-900: oklch(37.96% 0.14 262.71deg);
-	--color-secondary-950: oklch(33.45% 0.12 262.76deg);
+
+	--color-secondary-50: oklab(74.759% 0.08527 0.13248);
+	--color-secondary-100: oklab(70.5% 0.082 0.127);
+	--color-secondary-200: oklab(66.0% 0.078 0.120);
+	--color-secondary-300: oklab(61.5% 0.072 0.112);
+	--color-secondary-400: oklab(56.8% 0.065 0.102);
+	--color-secondary-500: oklab(52.0% 0.058 0.091);
+	--color-secondary-600: oklab(47.0% 0.050 0.079);
+	--color-secondary-700: oklab(41.5% 0.042 0.066);
+	--color-secondary-800: oklab(36.0% 0.034 0.053);
+	--color-secondary-900: oklab(30.5% 0.026 0.039);
+	--color-secondary-950: oklab(25.0% 0.020 0.025);
+
+
+
 	--color-secondary-contrast-dark: var(--color-secondary-950);
 	--color-secondary-contrast-light: var(--color-secondary-50);
 	--color-secondary-contrast-50: var(--color-secondary-contrast-dark);
@@ -82,17 +115,17 @@
 	--color-secondary-contrast-800: var(--color-secondary-contrast-light);
 	--color-secondary-contrast-900: var(--color-secondary-contrast-light);
 	--color-secondary-contrast-950: var(--color-secondary-contrast-light);
-	--color-tertiary-50: oklch(92.35% 0.03 2.08deg);
-	--color-tertiary-100: oklch(83.98% 0.07 4.08deg);
-	--color-tertiary-200: oklch(76.02% 0.11 6.05deg);
-	--color-tertiary-300: oklch(68.92% 0.16 8.76deg);
-	--color-tertiary-400: oklch(62.88% 0.2 12.36deg);
-	--color-tertiary-500: oklch(58.56% 0.22 17.44deg);
-	--color-tertiary-600: oklch(54.02% 0.2 17.34deg);
-	--color-tertiary-700: oklch(49.59% 0.19 16.94deg);
-	--color-tertiary-800: oklch(44.84% 0.17 16.75deg);
-	--color-tertiary-900: oklch(40.19% 0.15 16.13deg);
-	--color-tertiary-950: oklch(35.17% 0.13 15.71deg);
+	--color-tertiary-50: oklab(74.759% 0.08527 0.13248);
+	--color-tertiary-100: oklab(70.5% 0.082 0.127);
+	--color-tertiary-200: oklab(66.0% 0.078 0.120);
+	--color-tertiary-300: oklab(61.5% 0.072 0.112);
+	--color-tertiary-400: oklab(56.8% 0.065 0.102);
+	--color-tertiary-500: oklab(52.0% 0.058 0.091);
+	--color-tertiary-600: oklab(47.0% 0.050 0.079);
+	--color-tertiary-700: oklab(41.5% 0.042 0.066);
+	--color-tertiary-800: oklab(36.0% 0.034 0.053);
+	--color-tertiary-900: oklab(30.5% 0.026 0.039);
+
 	--color-tertiary-contrast-dark: var(--color-tertiary-950);
 	--color-tertiary-contrast-light: var(--color-tertiary-50);
 	--color-tertiary-contrast-50: var(--color-tertiary-contrast-dark);
